@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\MNotifikasi;
 use App\Models\MTransaksi;
 
 class TransaksiController extends RestfulController
@@ -201,6 +202,14 @@ class TransaksiController extends RestfulController
                     ]);
                 $db->transCommit();
 
+                $this->kirimNotifikasiAman(
+                    (int) $penggunaId,
+                    'Pesanan Tiket Kedaluwarsa',
+                    "Pesanan {$trx['ref_pembayaran']} telah kedaluwarsa sehingga kuota dilepas kembali.",
+                    'transaksi',
+                    (int) $trx['id']
+                );
+
                 $pesanExpire = $lewatBatasBayar
                     ? 'Batas waktu pembayaran 15 menit sudah habis, silakan buat pesanan baru'
                     : 'Tanggal kunjungan sudah melewati hari ini, silakan buat pesanan baru';
@@ -253,6 +262,14 @@ class TransaksiController extends RestfulController
 
             $db->transCommit();
 
+            $this->kirimNotifikasiAman(
+                (int) $penggunaId,
+                'Pembayaran Tiket Berhasil',
+                "E-tiket {$kodeBooking} untuk {$curug['nama_curug']} ({$trx['tanggal_kunjungan']}) sudah aktif.",
+                'transaksi',
+                (int) $trx['id']
+            );
+
             $hasil = $this->formatTransaksi(array_merge($trx, $updateData, [
                 'nama_curug'       => $curug['nama_curug'],
                 'lokasi'           => $curug['lokasi'],
@@ -287,7 +304,7 @@ class TransaksiController extends RestfulController
 
         try {
             $trx = $db->table('transaksi')
-                ->select('id, status_pembayaran')
+                ->select('id, ref_pembayaran, status_pembayaran')
                 ->where('id', (int) $id)
                 ->where('pengguna_id', (int) $penggunaId)
                 ->get()
@@ -317,6 +334,14 @@ class TransaksiController extends RestfulController
             }
 
             $db->transCommit();
+
+            $this->kirimNotifikasiAman(
+                (int) $penggunaId,
+                'Pesanan Tiket Dibatalkan',
+                "Pesanan {$trx['ref_pembayaran']} telah dibatalkan dan kuota dikembalikan.",
+                'transaksi',
+                (int) $trx['id']
+            );
 
             return $this->responseHasil(200, true, 'Pesanan berhasil dibatalkan');
         } catch (\Throwable $e) {
@@ -408,17 +433,64 @@ class TransaksiController extends RestfulController
 
     private function sinkronkanExpiredPengguna(int $penggunaId): void
     {
-        $db = \Config\Database::connect();
+        $db  = \Config\Database::connect();
+        $now = date('Y-m-d H:i:s');
+
+        // Ambil dulu daftar pesanan pending yang baru kedaluwarsa agar notifikasi tidak terkirim ganda
+        $daftarExpired = $db->table('transaksi')
+            ->select('id, ref_pembayaran')
+            ->where('pengguna_id', $penggunaId)
+            ->where('status_pembayaran', 'pending')
+            ->where('expired_at <', $now)
+            ->get()
+            ->getResultArray();
+
+        if (empty($daftarExpired)) {
+            return;
+        }
+
+        $ids = array_map(static fn (array $row): int => (int) $row['id'], $daftarExpired);
+
         $db->table('transaksi')
-           ->where('pengguna_id', $penggunaId)
-           ->where('status_pembayaran', 'pending')
-           ->where('expired_at <', date('Y-m-d H:i:s'))
+           ->whereIn('id', $ids)
            ->set([
                'status_pembayaran' => 'expired',
                'status_tiket'      => 'batal',
                'status_escrow'     => 'belum_bayar',
            ])
            ->update();
+
+        foreach ($daftarExpired as $item) {
+            $this->kirimNotifikasiAman(
+                $penggunaId,
+                'Pesanan Tiket Kedaluwarsa',
+                "Pesanan {$item['ref_pembayaran']} melewati batas waktu 15 menit dan otomatis dibatalkan.",
+                'transaksi',
+                (int) $item['id']
+            );
+        }
+    }
+
+    private function kirimNotifikasiAman(
+        int $penggunaId,
+        string $judul,
+        string $pesan,
+        string $tipe,
+        ?int $referensiId = null
+    ): void {
+        try {
+            $model = new MNotifikasi();
+            $model->insert([
+                'pengguna_id'  => $penggunaId,
+                'judul'        => $judul,
+                'pesan'        => $pesan,
+                'tipe'         => $tipe,
+                'referensi_id' => $referensiId,
+                'is_read'      => 0,
+            ]);
+        } catch (\Throwable $e) {
+            // Best-effort: kegagalan notifikasi tidak boleh membatalkan transaksi tiket yang sah
+        }
     }
 
     private function buatKodeUnik($db, string $prefix, string $kolom): string

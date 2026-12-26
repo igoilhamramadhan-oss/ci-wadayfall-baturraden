@@ -102,6 +102,37 @@
           "paid_at": { "type": "string", "nullable": true },
           "created_at": { "type": "string", "nullable": true }
         }
+      },
+      "ChatbotFaqItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "label_tombol": { "type": "string" },
+          "tipe_respon": { "type": "string", "enum": ["statis", "dinamis_curug"] },
+          "urutan": { "type": "integer" }
+        }
+      },
+      "ChatbotPesanItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "pengirim": { "type": "string", "enum": ["user", "bot"] },
+          "pesan": { "type": "string" },
+          "sumber_jawaban": { "type": "string", "nullable": true, "enum": ["faq", "db_live", "ai"] },
+          "created_at": { "type": "string", "nullable": true }
+        }
+      },
+      "NotifikasiItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "judul": { "type": "string" },
+          "pesan": { "type": "string" },
+          "tipe": { "type": "string", "enum": ["transaksi", "cuaca", "mitra", "pencairan", "refund", "sistem"] },
+          "referensi_id": { "type": "integer", "nullable": true },
+          "is_read": { "type": "boolean" },
+          "created_at": { "type": "string", "nullable": true }
+        }
       }
     }
   },
@@ -526,6 +557,103 @@
           "400": { "description": "Password lama salah atau akun terdaftar via Google" },
           "401": { "description": "Unauthorized" },
           "422": { "description": "Validasi input gagal" }
+        }
+      }
+    },
+    "/chatbot/faq": {
+      "get": {
+        "tags": ["Chatbot"],
+        "summary": "Daftar tombol cepat FAQ aktif urut urutan ASC",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Daftar tombol cepat FAQ" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/chatbot/riwayat": {
+      "get": {
+        "tags": ["Chatbot"],
+        "summary": "Riwayat percakapan Chatbot milik pengguna login",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Daftar riwayat chat pribadi" },
+          "401": { "description": "Unauthorized" }
+        }
+      },
+      "delete": {
+        "tags": ["Chatbot"],
+        "summary": "Hapus seluruh riwayat percakapan Chatbot milik pengguna login",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Riwayat percakapan berhasil dihapus" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/chatbot/kirim": {
+      "post": {
+        "tags": ["Chatbot"],
+        "summary": "Kirim pesan ke Chatbot Hybrid (FAQ lokal -> live DB curug -> Gemini AI dengan fallback aman)",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["pesan"],
+                "properties": {
+                  "pesan": { "type": "string", "maxLength": 500 },
+                  "faq_id": { "type": "integer", "nullable": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Mengembalikan pesan_user dan balasan_bot (sumber_jawaban: faq|db_live|ai)" },
+          "400": { "description": "Tombol FAQ tidak ditemukan atau non-aktif" },
+          "401": { "description": "Unauthorized" },
+          "422": { "description": "Pesan kosong, melebihi 500 karakter, atau faq_id tidak valid" }
+        }
+      }
+    },
+    "/notifikasi": {
+      "get": {
+        "tags": ["Notifikasi"],
+        "summary": "Daftar notifikasi in-app milik pengguna login beserta jumlah belum dibaca",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Objek { unread_count, items }" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/notifikasi/baca-semua": {
+      "put": {
+        "tags": ["Notifikasi"],
+        "summary": "Tandai seluruh notifikasi milik pengguna login sebagai sudah dibaca",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Semua notifikasi telah ditandai dibaca" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/notifikasi/{id}/baca": {
+      "put": {
+        "tags": ["Notifikasi"],
+        "summary": "Tandai satu notifikasi milik pengguna login sebagai sudah dibaca",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Detail notifikasi dengan is_read = true" },
+          "400": { "description": "Notifikasi tidak ditemukan" },
+          "401": { "description": "Unauthorized" },
+          "422": { "description": "ID notifikasi tidak valid" }
         }
       }
     }

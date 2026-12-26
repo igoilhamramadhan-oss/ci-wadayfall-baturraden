@@ -47,10 +47,18 @@ $routes->group('profil', function ($routes) {
     $routes->put('password', 'PenggunaController::ubahPassword');
 });
 
-// 5. Chatbot Wadayfall (ChatbotController — rencana file #10)
+// 5. Chatbot Wadayfall (ChatbotController)
 $routes->group('chatbot', function ($routes) {
     $routes->get('faq', 'ChatbotController::faq');
     $routes->get('riwayat', 'ChatbotController::riwayat');
     $routes->post('kirim', 'ChatbotController::kirim');
     $routes->delete('riwayat', 'ChatbotController::hapusRiwayat');
+});
+
+// 6. Notifikasi In-App (NotifikasiController)
+//    Wajib: rute statis baca-semua di atas (:segment)/baca
+$routes->group('notifikasi', function ($routes) {
+    $routes->get('/', 'NotifikasiController::list');
+    $routes->put('baca-semua', 'NotifikasiController::bacaSemua');
+    $routes->put('(:segment)/baca', 'NotifikasiController::baca/$1');
 });
