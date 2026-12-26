@@ -61,7 +61,10 @@
           "deskripsi": { "type": "string", "nullable": true },
           "harga_tiket": { "type": "integer" },
           "kuota_harian": { "type": "integer" },
+          "jam_buka": { "type": "string", "nullable": true, "example": "07:00" },
+          "jam_tutup": { "type": "string", "nullable": true, "example": "17:00" },
           "status_keamanan": { "type": "string", "enum": ["Aman", "Waspada", "Bahaya", "Tutup"] },
+          "cuaca": { "type": "string", "nullable": true, "example": "Cerah" },
           "pesan_peringatan": { "type": "string", "nullable": true },
           "foto_utama": { "type": "string", "nullable": true },
           "created_at": { "type": "string", "nullable": true }

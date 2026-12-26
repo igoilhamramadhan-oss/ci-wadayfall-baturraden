@@ -8,8 +8,14 @@ use App\Models\MTransaksi;
 
 class CurugController extends RestfulController
 {
-    private const KOLOM_PUBLIK = 'id, nama_curug, lokasi, deskripsi, harga_tiket, kuota_harian, status_keamanan, pesan_peringatan, foto_utama, created_at';
-    private const STATUS_VALID = ['Aman', 'Waspada', 'Bahaya', 'Tutup'];
+    private const KOLOM_PUBLIK     = 'id, nama_curug, lokasi, deskripsi, harga_tiket, kuota_harian, jam_buka, jam_tutup, status_keamanan, cuaca, pesan_peringatan, foto_utama, created_at';
+    private const STATUS_VALID     = ['Aman', 'Waspada', 'Bahaya', 'Tutup'];
+    private const PRIORITAS_STATUS = [
+        'Aman'    => 1,
+        'Waspada' => 2,
+        'Bahaya'  => 3,
+        'Tutup'   => 4,
+    ];
     private const MAX_DOKUMEN_BYTES = 5242880; // 5 MB
     private const MAX_FOTO_BYTES    = 3145728; // 3 MB
 
@@ -263,7 +269,7 @@ class CurugController extends RestfulController
         }
 
         $modelCurug = new MCurug();
-        $rows       = $modelCurug->select('id, nama_curug, lokasi, harga_tiket, kuota_harian, status_keamanan, pesan_peringatan, foto_utama, dokumen_izin, status_mitra, created_at')
+        $rows       = $modelCurug->select('id, nama_curug, lokasi, harga_tiket, kuota_harian, jam_buka, jam_tutup, status_keamanan, cuaca, pesan_peringatan, foto_utama, dokumen_izin, status_mitra, created_at')
                                  ->where('pengguna_id', $penggunaId)
                                  ->orderBy('id', 'DESC')
                                  ->findAll();
@@ -297,6 +303,18 @@ class CurugController extends RestfulController
 
         $rows = $modelCurug->orderBy('id', 'DESC')->findAll();
 
+        // Prioritaskan curug yang aman dikunjungi di atas curug Bahaya/Tutup (kompatibel MySQLi & SQLite3)
+        usort($rows, static function (array $a, array $b): int {
+            $bobotA = self::PRIORITAS_STATUS[$a['status_keamanan']] ?? 99;
+            $bobotB = self::PRIORITAS_STATUS[$b['status_keamanan']] ?? 99;
+
+            if ($bobotA !== $bobotB) {
+                return $bobotA <=> $bobotB;
+            }
+
+            return (int) $b['id'] <=> (int) $a['id'];
+        });
+
         return array_map([$this, 'formatCurug'], $rows);
     }
 
@@ -309,7 +327,10 @@ class CurugController extends RestfulController
             'deskripsi'        => $row['deskripsi'] ?? null,
             'harga_tiket'      => (int) $row['harga_tiket'],
             'kuota_harian'     => (int) $row['kuota_harian'],
+            'jam_buka'         => $row['jam_buka'] ?? null,
+            'jam_tutup'        => $row['jam_tutup'] ?? null,
             'status_keamanan'  => $row['status_keamanan'],
+            'cuaca'            => $row['cuaca'] ?? null,
             'pesan_peringatan' => $row['pesan_peringatan'],
             'foto_utama'       => $row['foto_utama'],
             'created_at'       => $row['created_at'] ?? null,
