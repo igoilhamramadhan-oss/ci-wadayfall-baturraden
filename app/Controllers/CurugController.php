@@ -326,7 +326,7 @@ class CurugController extends RestfulController
         return in_array($normalized, self::STATUS_VALID, true) ? $normalized : false;
     }
 
-    private function validasiFile($file, array $allowedExt, array $allowedMime, int $maxBytes, string $label): ?string
+    protected function validasiFile($file, array $allowedExt, array $allowedMime, int $maxBytes, string $label): ?string
     {
         if (!$file->isValid() || $file->hasMoved()) {
             return "File {$label} tidak valid atau melebihi batas unggahan server";

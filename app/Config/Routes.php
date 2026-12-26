@@ -39,11 +39,12 @@ $routes->group('transaksi', function ($routes) {
     $routes->get('(:segment)', 'TransaksiController::detail/$1');
 });
 
-// 4. Profil Pengguna (PenggunaController — rencana file #9)
+// 4. Profil Pengguna (PenggunaController)
 $routes->group('profil', function ($routes) {
     $routes->get('/', 'PenggunaController::detail');
     $routes->put('/', 'PenggunaController::ubah');
     $routes->post('foto', 'PenggunaController::uploadFoto');
+    $routes->put('password', 'PenggunaController::ubahPassword');
 });
 
 // 5. Chatbot Wadayfall (ChatbotController — rencana file #10)
