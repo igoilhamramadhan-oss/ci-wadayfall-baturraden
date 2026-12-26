@@ -10,3 +10,11 @@ ONBOARDING.md
 # CodeIgniter 4 & Environment Rahasia
 .env
 /vendor/
+/build/
+writable/logs/*.log
+writable/cache/*
+!writable/cache/index.html
+writable/debugbar/*
+!writable/debugbar/index.html
+writable/session/*
+!writable/session/index.html
