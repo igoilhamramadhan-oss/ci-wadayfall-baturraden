@@ -13,6 +13,7 @@ class MChatbotFaq extends Model
         'kata_kunci',
         'jawaban',
         'tipe_respon',
+        'jumlah_klik',
         'urutan',
         'is_active',
     ];

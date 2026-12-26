@@ -1,17 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="C:\laragon\www\curug\phpunit.dist.xml" tests="5" assertions="7" errors="0" failures="0" skipped="0" time="0.069945">
-    <testsuite name="App" tests="5" assertions="7" errors="0" failures="0" skipped="0" time="0.069945">
-      <testsuite name="ExampleDatabaseTest" file="C:\laragon\www\curug\tests\database\ExampleDatabaseTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.057957">
-        <testcase name="testModelFindAll" file="C:\laragon\www\curug\tests\database\ExampleDatabaseTest.php" line="17" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="1" time="0.051034"/>
-        <testcase name="testSoftDeleteLeavesRow" file="C:\laragon\www\curug\tests\database\ExampleDatabaseTest.php" line="28" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="2" time="0.006922"/>
+  <testsuite name="C:\laragon\www\curug\phpunit.dist.xml" tests="10" assertions="45" errors="0" failures="0" skipped="0" time="2.567815">
+    <testsuite name="App" tests="10" assertions="45" errors="0" failures="0" skipped="0" time="2.567815">
+      <testsuite name="ExampleDatabaseTest" file="C:\laragon\www\curug\tests\database\ExampleDatabaseTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.067466">
+        <testcase name="testModelFindAll" file="C:\laragon\www\curug\tests\database\ExampleDatabaseTest.php" line="17" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="1" time="0.055867"/>
+        <testcase name="testSoftDeleteLeavesRow" file="C:\laragon\www\curug\tests\database\ExampleDatabaseTest.php" line="28" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="2" time="0.011599"/>
       </testsuite>
-      <testsuite name="ExampleSessionTest" file="C:\laragon\www\curug\tests\session\ExampleSessionTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.001108">
-        <testcase name="testSessionSimple" file="C:\laragon\www\curug\tests\session\ExampleSessionTest.php" line="10" class="ExampleSessionTest" classname="ExampleSessionTest" assertions="1" time="0.001108"/>
+      <testsuite name="MigrasiSeederTest" file="C:\laragon\www\curug\tests\database\MigrasiSeederTest.php" tests="5" assertions="38" errors="0" failures="0" skipped="0" time="2.488429">
+        <testcase name="testSeluruhSepuluhTabelIntiTerbentuk" file="C:\laragon\www\curug\tests\database\MigrasiSeederTest.php" line="26" class="MigrasiSeederTest" classname="MigrasiSeederTest" assertions="10" time="0.383895"/>
+        <testcase name="testKolomBaruDanModelTersinkron" file="C:\laragon\www\curug\tests\database\MigrasiSeederTest.php" line="49" class="MigrasiSeederTest" classname="MigrasiSeederTest" assertions="15" time="0.385500"/>
+        <testcase name="testSeederAwalMengisiAdminCurugDanFaq" file="C:\laragon\www\curug\tests\database\MigrasiSeederTest.php" line="71" class="MigrasiSeederTest" classname="MigrasiSeederTest" assertions="7" time="0.580678"/>
+        <testcase name="testSeederBersifatIdempoten" file="C:\laragon\www\curug\tests\database\MigrasiSeederTest.php" line="93" class="MigrasiSeederTest" classname="MigrasiSeederTest" assertions="4" time="0.749571"/>
+        <testcase name="testForeignKeyRestrictMelindungiPemilikCurug" file="C:\laragon\www\curug\tests\database\MigrasiSeederTest.php" line="108" class="MigrasiSeederTest" classname="MigrasiSeederTest" assertions="2" time="0.388786"/>
       </testsuite>
-      <testsuite name="HealthTest" file="C:\laragon\www\curug\tests\unit\HealthTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.010880">
-        <testcase name="testIsDefinedAppPath" file="C:\laragon\www\curug\tests\unit\HealthTest.php" line="12" class="HealthTest" classname="HealthTest" assertions="1" time="0.000933"/>
-        <testcase name="testBaseUrlHasBeenSet" file="C:\laragon\www\curug\tests\unit\HealthTest.php" line="17" class="HealthTest" classname="HealthTest" assertions="2" time="0.009947"/>
+      <testsuite name="ExampleSessionTest" file="C:\laragon\www\curug\tests\session\ExampleSessionTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.001029">
+        <testcase name="testSessionSimple" file="C:\laragon\www\curug\tests\session\ExampleSessionTest.php" line="10" class="ExampleSessionTest" classname="ExampleSessionTest" assertions="1" time="0.001029"/>
+      </testsuite>
+      <testsuite name="HealthTest" file="C:\laragon\www\curug\tests\unit\HealthTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.010891">
+        <testcase name="testIsDefinedAppPath" file="C:\laragon\www\curug\tests\unit\HealthTest.php" line="12" class="HealthTest" classname="HealthTest" assertions="1" time="0.000765"/>
+        <testcase name="testBaseUrlHasBeenSet" file="C:\laragon\www\curug\tests\unit\HealthTest.php" line="17" class="HealthTest" classname="HealthTest" assertions="2" time="0.010126"/>
       </testsuite>
     </testsuite>
   </testsuite>

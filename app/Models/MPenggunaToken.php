@@ -6,7 +6,7 @@ use CodeIgniter\Model;
 
 class MPenggunaToken extends Model
 {
-    protected $table = 'penggun_token';
+    protected $table = 'pengguna_token';
     protected $primaryKey = 'id';
     protected $allowedFields = [
         'pengguna_id',

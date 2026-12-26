@@ -22,7 +22,10 @@ class MTransaksi extends Model
         'status_pembayaran',
         'status_escrow',
         'status_tiket',
+        'alasan_refund',
         'expired_at',
         'paid_at',
+        'checked_in_at',
+        'refunded_at',
     ];
 }

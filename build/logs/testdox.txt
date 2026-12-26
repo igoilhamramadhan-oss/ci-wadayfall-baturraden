@@ -9,3 +9,10 @@ Health
  [x] Is defined app path
  [x] Base url has been set
 
+Migrasi Seeder
+ [x] Seluruh sepuluh tabel inti terbentuk
+ [x] Kolom baru dan model tersinkron
+ [x] Seeder awal mengisi admin curug dan faq
+ [x] Seeder bersifat idempoten
+ [x] Foreign key restrict melindungi pemilik curug
+
