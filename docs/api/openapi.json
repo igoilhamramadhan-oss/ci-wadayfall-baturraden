@@ -82,7 +82,10 @@
           "nama_curug": { "type": "string", "nullable": true },
           "lokasi": { "type": "string", "nullable": true },
           "foto_utama": { "type": "string", "nullable": true },
+          "jam_buka": { "type": "string", "nullable": true },
+          "jam_tutup": { "type": "string", "nullable": true },
           "status_keamanan": { "type": "string", "nullable": true },
+          "cuaca": { "type": "string", "nullable": true },
           "pesan_peringatan": { "type": "string", "nullable": true },
           "tanggal_kunjungan": { "type": "string", "format": "date" },
           "jumlah_tiket": { "type": "integer" },
@@ -94,6 +97,7 @@
           "status_pembayaran": { "type": "string", "enum": ["pending", "paid", "expired", "refunded"] },
           "status_escrow": { "type": "string", "enum": ["belum_bayar", "tertahan", "cair", "refunded"] },
           "status_tiket": { "type": "string", "enum": ["menunggu_bayar", "aktif", "terpakai", "batal"] },
+          "alasan_refund": { "type": "string", "nullable": true },
           "expired_at": { "type": "string" },
           "paid_at": { "type": "string", "nullable": true },
           "created_at": { "type": "string", "nullable": true }
