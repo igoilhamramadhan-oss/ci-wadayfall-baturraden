@@ -1,0 +1,1404 @@
+CRITICAL - 2026-12-21 15:05:50 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:06:19 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:06:20 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:06:20 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:06:20 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:06:20 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:06:21 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:11 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:12 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:12 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:12 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:12 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:13 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:13 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:13 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:13 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:13 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:14 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:14 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:14 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:14 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:15 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:16 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:16 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:16 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:16 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:16 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:16 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:16 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:09:16 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:10:32 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:10:33 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:10:45 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:10:45 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:10:46 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:01 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:02 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:02 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:02 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:03 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:03 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:03 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:03 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:03 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:03 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:03 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:04 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:04 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:04 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:04 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:04 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:04 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:04 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:05 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:05 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:05 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:05 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:05 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:05 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:05 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:06 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:06 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:06 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:06 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:06 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:06 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:06 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:07 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:07 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:07 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:07 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:07 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:07 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:07 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:08 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:08 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:08 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:08 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:08 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:08 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:35:08 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')
+CRITICAL - 2026-12-21 15:42:12 --> CodeIgniter\HTTP\Exceptions\HTTPException: The provided JSON format is not supported.
+[Method: POST, Route: registrasi]
+in SYSTEMPATH\Validation\Validation.php on line 521.
+ 1 SYSTEMPATH\Validation\Validation.php(521): CodeIgniter\HTTP\Exceptions\HTTPException::forUnsupportedJSONFormat()
+ 2 SYSTEMPATH\Controller.php(136): CodeIgniter\Validation\Validation->withRequest(Object(CodeIgniter\HTTP\IncomingRequest))
+ 3 APPPATH\Controllers\RegistrasiController.php(38): CodeIgniter\Controller->validate([...], [...])
+ 4 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\RegistrasiController->registrasi()
+ 5 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\RegistrasiController))
+ 6 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\curug\\public\\index.php')

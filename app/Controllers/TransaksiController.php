@@ -1,0 +1,490 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Models\MTransaksi;
+
+class TransaksiController extends RestfulController
+{
+    private const BIAYA_ADMIN     = 2000;
+    private const EXPIRED_MENIT   = 15;
+    private const STATUS_DIBLOKIR = ['Bahaya', 'Tutup'];
+    private const KOLOM_JOIN      = 'transaksi.*, curug.nama_curug, curug.lokasi, curug.foto_utama, curug.status_keamanan, curug.pesan_peringatan';
+
+    public function pesan()
+    {
+        $penggunaId = $this->cekToken();
+        if (!$penggunaId) {
+            return $this->responseHasil(401, false, 'Unauthorized: Token tidak valid');
+        }
+
+        $curugIdStr       = trim((string) $this->request->getVar('curug_id'));
+        $tanggalKunjungan = trim((string) $this->request->getVar('tanggal_kunjungan'));
+        $jumlahTiketStr   = trim((string) $this->request->getVar('jumlah_tiket'));
+        $metodePembayaran = trim((string) $this->request->getVar('metode_pembayaran'));
+
+        if ($curugIdStr === '' || $tanggalKunjungan === '' || $jumlahTiketStr === '' || $metodePembayaran === '') {
+            return $this->responseHasil(
+                422,
+                false,
+                'Curug, tanggal kunjungan, jumlah tiket, dan metode pembayaran wajib diisi'
+            );
+        }
+
+        if (!preg_match('/^\d+$/', $curugIdStr) || (int) $curugIdStr < 1) {
+            return $this->responseHasil(422, false, 'ID curug tidak valid');
+        }
+
+        $dt = \DateTime::createFromFormat('Y-m-d', $tanggalKunjungan);
+        if (!$dt || $dt->format('Y-m-d') !== $tanggalKunjungan) {
+            return $this->responseHasil(422, false, 'Format tanggal kunjungan harus YYYY-MM-DD');
+        }
+
+        if ($tanggalKunjungan < date('Y-m-d')) {
+            return $this->responseHasil(422, false, 'Tanggal kunjungan tidak boleh sudah lewat');
+        }
+
+        if (!preg_match('/^\d+$/', $jumlahTiketStr) || (int) $jumlahTiketStr < 1) {
+            return $this->responseHasil(422, false, 'Jumlah tiket minimal 1');
+        }
+
+        if (strlen($metodePembayaran) > 50 || !preg_match('/^[a-zA-Z0-9\s_-]+$/', $metodePembayaran)) {
+            return $this->responseHasil(422, false, 'Format metode pembayaran tidak valid');
+        }
+
+        $curugId     = (int) $curugIdStr;
+        $jumlahTiket = (int) $jumlahTiketStr;
+        $now         = date('Y-m-d H:i:s');
+        $expiredAt   = date('Y-m-d H:i:s', time() + (self::EXPIRED_MENIT * 60));
+
+        $db = \Config\Database::connect();
+        $db->transBegin();
+
+        try {
+            // Kunci baris curug agar kuota tidak bentrok saat dua user memesan bersamaan
+            $curug = $db->query(
+                'SELECT id, nama_curug, lokasi, harga_tiket, kuota_harian, status_keamanan, pesan_peringatan, foto_utama
+                 FROM curug
+                 WHERE id = ? AND status_mitra = ?
+                 FOR UPDATE',
+                [$curugId, 'disetujui']
+            )->getRowArray();
+
+            if (!$curug) {
+                $db->transRollback();
+                return $this->responseHasil(400, false, 'Data curug tidak ditemukan atau belum disetujui');
+            }
+
+            if (in_array($curug['status_keamanan'], self::STATUS_DIBLOKIR, true)) {
+                $db->transRollback();
+                $pesanBlokir = "Pemesanan ditutup sementara karena status curug sedang {$curug['status_keamanan']}";
+                if (!empty($curug['pesan_peringatan'])) {
+                    $pesanBlokir .= '. ' . $curug['pesan_peringatan'];
+                }
+                return $this->responseHasil(400, false, $pesanBlokir);
+            }
+
+            $terpakaiRow = $db->table('transaksi')
+                ->selectSum('jumlah_tiket', 'total_terpakai')
+                ->where('curug_id', $curugId)
+                ->where('tanggal_kunjungan', $tanggalKunjungan)
+                ->where('status_tiket !=', 'batal')
+                ->groupStart()
+                    ->where('status_pembayaran', 'paid')
+                    ->orGroupStart()
+                        ->where('status_pembayaran', 'pending')
+                        ->where('expired_at >=', $now)
+                    ->groupEnd()
+                ->groupEnd()
+                ->get()
+                ->getRowArray();
+
+            $terpakai  = (int) ($terpakaiRow['total_terpakai'] ?? 0);
+            $sisaKuota = max(0, (int) $curug['kuota_harian'] - $terpakai);
+
+            if ($jumlahTiket > $sisaKuota) {
+                $db->transRollback();
+                return $this->responseHasil(
+                    400,
+                    false,
+                    "Kuota tidak mencukupi. Sisa kuota tanggal {$tanggalKunjungan}: {$sisaKuota} tiket"
+                );
+            }
+
+            $hargaSatuan   = (int) $curug['harga_tiket'];
+            $totalBayar    = ($hargaSatuan * $jumlahTiket) + self::BIAYA_ADMIN;
+            $refPembayaran = $this->buatKodeUnik($db, 'PAY', 'ref_pembayaran');
+
+            $insertData = [
+                'kode_booking'       => null,
+                'pengguna_id'        => (int) $penggunaId,
+                'curug_id'           => $curugId,
+                'tanggal_kunjungan'  => $tanggalKunjungan,
+                'jumlah_tiket'       => $jumlahTiket,
+                'harga_tiket_satuan' => $hargaSatuan,
+                'biaya_admin'        => self::BIAYA_ADMIN,
+                'total_bayar'        => $totalBayar,
+                'metode_pembayaran'  => $metodePembayaran,
+                'ref_pembayaran'     => $refPembayaran,
+                'status_pembayaran'  => 'pending',
+                'status_escrow'      => 'belum_bayar',
+                'status_tiket'       => 'menunggu_bayar',
+                'expired_at'         => $expiredAt,
+                'paid_at'            => null,
+            ];
+
+            $db->table('transaksi')->insert($insertData);
+            $insertedId = $db->insertID();
+
+            if (!$insertedId || $db->transStatus() === false) {
+                $db->transRollback();
+                return $this->responseHasil(500, false, 'Gagal membuat pesanan, silakan coba lagi');
+            }
+
+            $db->transCommit();
+
+            $hasil = $this->formatTransaksi(array_merge($insertData, [
+                'id'               => $insertedId,
+                'nama_curug'       => $curug['nama_curug'],
+                'lokasi'           => $curug['lokasi'],
+                'foto_utama'       => $curug['foto_utama'],
+                'status_keamanan'  => $curug['status_keamanan'],
+                'pesan_peringatan' => $curug['pesan_peringatan'],
+                'created_at'       => $now,
+            ]));
+
+            if ($curug['status_keamanan'] === 'Waspada') {
+                $hasil['peringatan'] = !empty($curug['pesan_peringatan'])
+                    ? $curug['pesan_peringatan']
+                    : 'Curug berstatus Waspada. Harap berhati-hati dan patuhi arahan pengelola.';
+            }
+
+            return $this->responseHasil(200, true, $hasil);
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            return $this->responseHasil(500, false, 'Terjadi kesalahan saat memproses pesanan');
+        }
+    }
+
+    public function bayar($id = null)
+    {
+        $penggunaId = $this->cekToken();
+        if (!$penggunaId) {
+            return $this->responseHasil(401, false, 'Unauthorized: Token tidak valid');
+        }
+
+        if ($id === null || !ctype_digit((string) $id)) {
+            return $this->responseHasil(422, false, 'ID transaksi tidak valid');
+        }
+
+        $metodeBaru = trim((string) ($this->request->getVar('metode_pembayaran') ?? ''));
+        if ($metodeBaru !== '' && (strlen($metodeBaru) > 50 || !preg_match('/^[a-zA-Z0-9\s_-]+$/', $metodeBaru))) {
+            return $this->responseHasil(422, false, 'Format metode pembayaran tidak valid');
+        }
+
+        $now = date('Y-m-d H:i:s');
+        $db  = \Config\Database::connect();
+        $db->transBegin();
+
+        try {
+            $trx = $db->query(
+                'SELECT * FROM transaksi WHERE id = ? AND pengguna_id = ? FOR UPDATE',
+                [(int) $id, (int) $penggunaId]
+            )->getRowArray();
+
+            if (!$trx) {
+                $db->transRollback();
+                return $this->responseHasil(400, false, 'Data transaksi tidak ditemukan');
+            }
+
+            if ($trx['status_pembayaran'] === 'paid') {
+                $db->transRollback();
+                return $this->responseHasil(400, false, 'Transaksi ini sudah dibayar');
+            }
+
+            if ($trx['status_pembayaran'] === 'refunded') {
+                $db->transRollback();
+                return $this->responseHasil(400, false, 'Transaksi ini sudah di-refund');
+            }
+
+            if ($trx['status_pembayaran'] === 'expired') {
+                $db->transRollback();
+                return $this->responseHasil(400, false, 'Transaksi sudah kedaluwarsa atau dibatalkan');
+            }
+
+            if (strtotime($trx['expired_at']) < strtotime($now)) {
+                $db->table('transaksi')
+                    ->where('id', (int) $trx['id'])
+                    ->update([
+                        'status_pembayaran' => 'expired',
+                        'status_tiket'      => 'batal',
+                        'status_escrow'     => 'belum_bayar',
+                    ]);
+                $db->transCommit();
+
+                return $this->responseHasil(
+                    400,
+                    false,
+                    'Batas waktu pembayaran 15 menit sudah habis, silakan buat pesanan baru'
+                );
+            }
+
+            // Validasi ulang status curug jika cuaca berubah memburuk selama masa tunggu bayar
+            $curug = $db->query(
+                'SELECT id, nama_curug, lokasi, foto_utama, status_keamanan, pesan_peringatan, status_mitra
+                 FROM curug
+                 WHERE id = ?
+                 FOR UPDATE',
+                [(int) $trx['curug_id']]
+            )->getRowArray();
+
+            if (!$curug || $curug['status_mitra'] !== 'disetujui') {
+                $db->transRollback();
+                return $this->responseHasil(400, false, 'Curug sedang tidak tersedia untuk transaksi');
+            }
+
+            if (in_array($curug['status_keamanan'], self::STATUS_DIBLOKIR, true)) {
+                $db->transRollback();
+                $pesanBlokir = "Pembayaran ditahan karena status curug berubah menjadi {$curug['status_keamanan']}";
+                if (!empty($curug['pesan_peringatan'])) {
+                    $pesanBlokir .= '. ' . $curug['pesan_peringatan'];
+                }
+                return $this->responseHasil(400, false, $pesanBlokir);
+            }
+
+            $kodeBooking = $this->buatKodeUnik($db, 'WDF', 'kode_booking');
+            $updateData  = [
+                'kode_booking'      => $kodeBooking,
+                'status_pembayaran' => 'paid',
+                'status_escrow'     => 'tertahan',
+                'status_tiket'      => 'aktif',
+                'paid_at'           => $now,
+            ];
+
+            if ($metodeBaru !== '') {
+                $updateData['metode_pembayaran'] = $metodeBaru;
+            }
+
+            $db->table('transaksi')
+                ->where('id', (int) $trx['id'])
+                ->update($updateData);
+
+            if ($db->transStatus() === false) {
+                $db->transRollback();
+                return $this->responseHasil(500, false, 'Gagal memproses pembayaran');
+            }
+
+            $db->transCommit();
+
+            $hasil = $this->formatTransaksi(array_merge($trx, $updateData, [
+                'nama_curug'       => $curug['nama_curug'],
+                'lokasi'           => $curug['lokasi'],
+                'foto_utama'       => $curug['foto_utama'],
+                'status_keamanan'  => $curug['status_keamanan'],
+                'pesan_peringatan' => $curug['pesan_peringatan'],
+            ]));
+
+            return $this->responseHasil(200, true, $hasil);
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            return $this->responseHasil(500, false, 'Terjadi kesalahan saat memproses pembayaran');
+        }
+    }
+
+    public function batal($id = null)
+    {
+        $penggunaId = $this->cekToken();
+        if (!$penggunaId) {
+            return $this->responseHasil(401, false, 'Unauthorized: Token tidak valid');
+        }
+
+        if ($id === null || !ctype_digit((string) $id)) {
+            return $this->responseHasil(422, false, 'ID transaksi tidak valid');
+        }
+
+        $db = \Config\Database::connect();
+        $db->transBegin();
+
+        try {
+            $trx = $db->query(
+                'SELECT id, status_pembayaran FROM transaksi WHERE id = ? AND pengguna_id = ? FOR UPDATE',
+                [(int) $id, (int) $penggunaId]
+            )->getRowArray();
+
+            if (!$trx) {
+                $db->transRollback();
+                return $this->responseHasil(400, false, 'Data transaksi tidak ditemukan');
+            }
+
+            if ($trx['status_pembayaran'] !== 'pending') {
+                $db->transRollback();
+                return $this->responseHasil(400, false, 'Hanya pesanan menunggu pembayaran yang bisa dibatalkan');
+            }
+
+            $db->table('transaksi')
+                ->where('id', (int) $trx['id'])
+                ->update([
+                    'status_pembayaran' => 'expired',
+                    'status_tiket'      => 'batal',
+                    'status_escrow'     => 'belum_bayar',
+                ]);
+
+            if ($db->transStatus() === false) {
+                $db->transRollback();
+                return $this->responseHasil(500, false, 'Gagal membatalkan pesanan');
+            }
+
+            $db->transCommit();
+
+            return $this->responseHasil(200, true, 'Pesanan berhasil dibatalkan');
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            return $this->responseHasil(500, false, 'Terjadi kesalahan saat membatalkan pesanan');
+        }
+    }
+
+    public function riwayat($userId = null)
+    {
+        $penggunaId = $this->cekToken();
+        if (!$penggunaId) {
+            return $this->responseHasil(401, false, 'Unauthorized: Token tidak valid');
+        }
+
+        if ($userId !== null) {
+            if (!ctype_digit((string) $userId)) {
+                return $this->responseHasil(422, false, 'ID pengguna tidak valid');
+            }
+
+            if ((int) $userId !== (int) $penggunaId) {
+                return $this->responseHasil(401, false, 'Tidak memiliki akses ke riwayat pengguna lain');
+            }
+        }
+
+        $this->sinkronkanExpiredPengguna((int) $penggunaId);
+
+        $statusFilter = strtolower(trim((string) ($this->request->getVar('status') ?? '')));
+
+        $model = new MTransaksi();
+        $model->select(self::KOLOM_JOIN)
+              ->join('curug', 'curug.id = transaksi.curug_id', 'left')
+              ->where('transaksi.pengguna_id', (int) $penggunaId);
+
+        if ($statusFilter !== '') {
+            if (in_array($statusFilter, ['pending', 'menunggu_bayar'], true)) {
+                $model->where('transaksi.status_pembayaran', 'pending');
+            } elseif (in_array($statusFilter, ['aktif', 'paid'], true)) {
+                $model->where('transaksi.status_pembayaran', 'paid')
+                      ->where('transaksi.status_tiket', 'aktif');
+            } elseif (in_array($statusFilter, ['selesai', 'terpakai'], true)) {
+                $model->where('transaksi.status_tiket', 'terpakai');
+            } elseif (in_array($statusFilter, ['batal', 'expired', 'refunded'], true)) {
+                $model->groupStart()
+                      ->whereIn('transaksi.status_pembayaran', ['expired', 'refunded'])
+                      ->orWhere('transaksi.status_tiket', 'batal')
+                      ->groupEnd();
+            } else {
+                return $this->responseHasil(
+                    422,
+                    false,
+                    'Filter status tidak valid. Pilih pending, aktif, selesai, atau batal'
+                );
+            }
+        }
+
+        $rows = $model->orderBy('transaksi.id', 'DESC')->findAll();
+        $data = array_map([$this, 'formatTransaksi'], $rows);
+
+        return $this->responseHasil(200, true, $data);
+    }
+
+    public function detail($id = null)
+    {
+        $penggunaId = $this->cekToken();
+        if (!$penggunaId) {
+            return $this->responseHasil(401, false, 'Unauthorized: Token tidak valid');
+        }
+
+        if ($id === null || !ctype_digit((string) $id)) {
+            return $this->responseHasil(422, false, 'ID transaksi tidak valid');
+        }
+
+        $this->sinkronkanExpiredPengguna((int) $penggunaId);
+
+        $model = new MTransaksi();
+        $row   = $model->select(self::KOLOM_JOIN)
+                       ->join('curug', 'curug.id = transaksi.curug_id', 'left')
+                       ->where('transaksi.id', (int) $id)
+                       ->where('transaksi.pengguna_id', (int) $penggunaId)
+                       ->first();
+
+        if (!$row) {
+            return $this->responseHasil(400, false, 'Data transaksi tidak ditemukan');
+        }
+
+        return $this->responseHasil(200, true, $this->formatTransaksi($row));
+    }
+
+    private function sinkronkanExpiredPengguna(int $penggunaId): void
+    {
+        $db = \Config\Database::connect();
+        $db->table('transaksi')
+           ->where('pengguna_id', $penggunaId)
+           ->where('status_pembayaran', 'pending')
+           ->where('expired_at <', date('Y-m-d H:i:s'))
+           ->set([
+               'status_pembayaran' => 'expired',
+               'status_tiket'      => 'batal',
+               'status_escrow'     => 'belum_bayar',
+           ])
+           ->update();
+    }
+
+    private function buatKodeUnik($db, string $prefix, string $kolom): string
+    {
+        do {
+            $kode = $prefix . '-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
+            $ada  = $db->table('transaksi')
+                       ->select('id')
+                       ->where($kolom, $kode)
+                       ->get()
+                       ->getRowArray();
+        } while ($ada);
+
+        return $kode;
+    }
+
+    private function formatTransaksi(array $row): array
+    {
+        $hargaSatuan      = (int) $row['harga_tiket_satuan'];
+        $jumlahTiket      = (int) $row['jumlah_tiket'];
+        $statusPembayaran = $row['status_pembayaran'];
+        $tampilBooking    = in_array($statusPembayaran, ['paid', 'refunded'], true);
+
+        return [
+            'id'                 => (int) $row['id'],
+            'kode_booking'       => $tampilBooking ? $row['kode_booking'] : null,
+            'ref_pembayaran'     => $row['ref_pembayaran'],
+            'qr_pembayaran'      => $statusPembayaran === 'pending' ? $row['ref_pembayaran'] : null,
+            'pengguna_id'        => (int) $row['pengguna_id'],
+            'curug_id'           => (int) $row['curug_id'],
+            'nama_curug'         => $row['nama_curug'] ?? null,
+            'lokasi'             => $row['lokasi'] ?? null,
+            'foto_utama'         => $row['foto_utama'] ?? null,
+            'status_keamanan'    => $row['status_keamanan'] ?? null,
+            'pesan_peringatan'   => $row['pesan_peringatan'] ?? null,
+            'tanggal_kunjungan'  => $row['tanggal_kunjungan'],
+            'jumlah_tiket'       => $jumlahTiket,
+            'harga_tiket_satuan' => $hargaSatuan,
+            'subtotal'           => $hargaSatuan * $jumlahTiket,
+            'biaya_admin'        => (int) $row['biaya_admin'],
+            'total_bayar'        => (int) $row['total_bayar'],
+            'metode_pembayaran'  => $row['metode_pembayaran'],
+            'status_pembayaran'  => $statusPembayaran,
+            'status_escrow'      => $row['status_escrow'],
+            'status_tiket'       => $row['status_tiket'],
+            'expired_at'         => $row['expired_at'],
+            'paid_at'            => $row['paid_at'],
+            'created_at'         => $row['created_at'] ?? null,
+        ];
+    }
+}

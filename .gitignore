@@ -1,0 +1,12 @@
+# FORGE: Lindungi kredensial lokal MCP (PAT, DB password, API key) dari commit Git
+.agents/mcp_config.json
+
+# FORGE G1: Abaikan konstitusi & dokumen AI lokal agar repo GitHub hanya berisi CodeIgniter 4
+.agents/
+PRD.md
+ROADMAP.md
+ONBOARDING.md
+
+# CodeIgniter 4 & Environment Rahasia
+.env
+/vendor/

@@ -1,0 +1,416 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Wadayfall Baturraden REST API",
+    "version": "0.1.0",
+    "description": "Kontrak API baseline CodeIgniter 4 untuk aplikasi mobile Flutter BLoC/Cubit. Seluruh respons menggunakan amplop seragam {code, status, data}."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Local Laragon / Spark Development Server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token dari /login atau /login/google (header Authorization: Bearer <token>)"
+      }
+    },
+    "schemas": {
+      "ApiResponse": {
+        "type": "object",
+        "required": ["code", "status", "data"],
+        "properties": {
+          "code": { "type": "integer", "example": 200 },
+          "status": { "type": "boolean", "example": true },
+          "data": {}
+        }
+      },
+      "UserSummary": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "nama": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "no_hp": { "type": "string", "nullable": true },
+          "foto_profil": { "type": "string", "nullable": true },
+          "role": { "type": "string", "enum": ["user", "pengelola", "admin"] }
+        }
+      },
+      "CurugItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "nama_curug": { "type": "string" },
+          "lokasi": { "type": "string" },
+          "deskripsi": { "type": "string", "nullable": true },
+          "harga_tiket": { "type": "integer" },
+          "kuota_harian": { "type": "integer" },
+          "status_keamanan": { "type": "string", "enum": ["Aman", "Waspada", "Bahaya", "Tutup"] },
+          "pesan_peringatan": { "type": "string", "nullable": true },
+          "foto_utama": { "type": "string", "nullable": true },
+          "created_at": { "type": "string", "nullable": true }
+        }
+      },
+      "TransaksiItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "kode_booking": { "type": "string", "nullable": true, "example": "WDF-20261226-ABCD1234" },
+          "ref_pembayaran": { "type": "string", "example": "PAY-20261226-EFGH5678" },
+          "qr_pembayaran": { "type": "string", "nullable": true },
+          "pengguna_id": { "type": "integer" },
+          "curug_id": { "type": "integer" },
+          "nama_curug": { "type": "string", "nullable": true },
+          "lokasi": { "type": "string", "nullable": true },
+          "foto_utama": { "type": "string", "nullable": true },
+          "status_keamanan": { "type": "string", "nullable": true },
+          "pesan_peringatan": { "type": "string", "nullable": true },
+          "tanggal_kunjungan": { "type": "string", "format": "date" },
+          "jumlah_tiket": { "type": "integer" },
+          "harga_tiket_satuan": { "type": "integer" },
+          "subtotal": { "type": "integer" },
+          "biaya_admin": { "type": "integer", "example": 2000 },
+          "total_bayar": { "type": "integer" },
+          "metode_pembayaran": { "type": "string" },
+          "status_pembayaran": { "type": "string", "enum": ["pending", "paid", "expired", "refunded"] },
+          "status_escrow": { "type": "string", "enum": ["belum_bayar", "tertahan", "cair", "refunded"] },
+          "status_tiket": { "type": "string", "enum": ["menunggu_bayar", "aktif", "terpakai", "batal"] },
+          "expired_at": { "type": "string" },
+          "paid_at": { "type": "string", "nullable": true },
+          "created_at": { "type": "string", "nullable": true }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/registrasi": {
+      "post": {
+        "tags": ["Autentikasi"],
+        "summary": "Registrasi akun wisatawan baru",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["nama", "email", "password"],
+                "properties": {
+                  "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+                  "email": { "type": "string", "format": "email" },
+                  "password": { "type": "string", "minLength": 8 },
+                  "no_hp": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Registrasi berhasil" },
+          "400": { "description": "Email sudah terdaftar" },
+          "422": { "description": "Validasi input gagal" }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": ["Autentikasi"],
+        "summary": "Login dengan email dan password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Berhasil login, mengembalikan token & ringkasan user" },
+          "400": { "description": "Email/password salah atau akun Google" },
+          "422": { "description": "Validasi input gagal" }
+        }
+      }
+    },
+    "/login/google": {
+      "post": {
+        "tags": ["Autentikasi"],
+        "summary": "Login atau daftar via Google ID Token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id_token"],
+                "properties": {
+                  "id_token": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Berhasil login Google" },
+          "401": { "description": "Token Google tidak valid" }
+        }
+      }
+    },
+    "/logout": {
+      "post": {
+        "tags": ["Autentikasi"],
+        "summary": "Logout dan hapus sesi Bearer Token saat ini",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Logout berhasil" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/lupa-password": {
+      "post": {
+        "tags": ["Autentikasi"],
+        "summary": "Kirim kode OTP 4 digit untuk reset password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email"],
+                "properties": { "email": { "type": "string", "format": "email" } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OTP dibuat (mengembalikan debug_otp pada mode development)" },
+          "400": { "description": "Email tidak terdaftar atau cooldown 60 detik" }
+        }
+      }
+    },
+    "/verifikasi-otp": {
+      "post": {
+        "tags": ["Autentikasi"],
+        "summary": "Verifikasi kode OTP 4 digit untuk memperoleh reset_token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "otp_code"],
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "otp_code": { "type": "string", "pattern": "^\\d{4}$" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OTP valid, mengembalikan reset_token" },
+          "400": { "description": "OTP salah, kedaluwarsa, atau habis percobaan" }
+        }
+      }
+    },
+    "/reset-password": {
+      "post": {
+        "tags": ["Autentikasi"],
+        "summary": "Simpan password baru menggunakan reset_token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["reset_token", "password"],
+                "properties": {
+                  "reset_token": { "type": "string" },
+                  "password": { "type": "string" },
+                  "password_konfirmasi": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Password berhasil diubah dan sesi lama diputus" },
+          "400": { "description": "Token reset tidak valid atau kedaluwarsa" }
+        }
+      }
+    },
+    "/curug": {
+      "get": {
+        "tags": ["Curug (Guest)"],
+        "summary": "Daftar curug disetujui dengan filter pencarian & status keamanan",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["Aman", "Waspada", "Bahaya", "Tutup"] } }
+        ],
+        "responses": {
+          "200": { "description": "Daftar curug publik" }
+        }
+      }
+    },
+    "/curug/cari": {
+      "get": {
+        "tags": ["Curug (Guest)"],
+        "summary": "Pencarian curug disetujui berdasarkan kata kunci & status",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["Aman", "Waspada", "Bahaya", "Tutup"] } }
+        ],
+        "responses": {
+          "200": { "description": "Hasil pencarian curug" }
+        }
+      }
+    },
+    "/curug/{id}": {
+      "get": {
+        "tags": ["Curug (Guest)"],
+        "summary": "Detail curug, galeri, dan sisa kuota untuk tanggal tertentu",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "tanggal", "in": "query", "schema": { "type": "string", "format": "date" } }
+        ],
+        "responses": {
+          "200": { "description": "Detail curug lengkap dengan sisa_kuota & galeri" },
+          "400": { "description": "Curug tidak ditemukan" }
+        }
+      }
+    },
+    "/curug/daftar-mitra": {
+      "post": {
+        "tags": ["Mitra"],
+        "summary": "Ajukan pendaftaran pengelola curug (akan diperluas di Epik 2 E2-S1)",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["nama_curug", "lokasi", "harga_tiket", "kuota_harian", "dokumen_izin"],
+                "properties": {
+                  "nama_curug": { "type": "string" },
+                  "lokasi": { "type": "string" },
+                  "deskripsi": { "type": "string" },
+                  "harga_tiket": { "type": "integer" },
+                  "kuota_harian": { "type": "integer" },
+                  "dokumen_izin": { "type": "string", "format": "binary" },
+                  "foto_utama": { "type": "string", "format": "binary" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Pengajuan diterima dengan status pending" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/curug/pengajuan-saya": {
+      "get": {
+        "tags": ["Mitra"],
+        "summary": "Lihat riwayat pengajuan mitra milik user login",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Daftar pengajuan mitra" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/transaksi/pesan": {
+      "post": {
+        "tags": ["Transaksi"],
+        "summary": "Buat pesanan tiket baru (kuota dikunci 15 menit)",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["curug_id", "tanggal_kunjungan", "jumlah_tiket", "metode_pembayaran"],
+                "properties": {
+                  "curug_id": { "type": "integer" },
+                  "tanggal_kunjungan": { "type": "string", "format": "date" },
+                  "jumlah_tiket": { "type": "integer", "minimum": 1 },
+                  "metode_pembayaran": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Pesanan pending dibuat" },
+          "400": { "description": "Curug Bahaya/Tutup atau kuota tidak mencukupi" }
+        }
+      }
+    },
+    "/transaksi/{id}/bayar": {
+      "post": {
+        "tags": ["Transaksi"],
+        "summary": "Konfirmasi pembayaran simulasi (validasi 15 menit & status curug)",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Pembayaran berhasil, kode_booking diterbitkan" },
+          "400": { "description": "Kedaluwarsa, sudah dibayar, atau curug berubah Bahaya/Tutup" }
+        }
+      }
+    },
+    "/transaksi/{id}/batal": {
+      "post": {
+        "tags": ["Transaksi"],
+        "summary": "Batalkan pesanan yang masih pending",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Pesanan dibatalkan" }
+        }
+      }
+    },
+    "/transaksi/user": {
+      "get": {
+        "tags": ["Transaksi"],
+        "summary": "Riwayat transaksi milik pengguna login",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["pending", "aktif", "selesai", "batal"] } }
+        ],
+        "responses": {
+          "200": { "description": "Daftar riwayat transaksi" }
+        }
+      }
+    },
+    "/transaksi/{id}": {
+      "get": {
+        "tags": ["Transaksi"],
+        "summary": "Detail satu transaksi milik pengguna login",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Detail transaksi" }
+        }
+      }
+    }
+  }
+}
