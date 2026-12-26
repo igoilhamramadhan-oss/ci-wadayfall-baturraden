@@ -9,7 +9,7 @@ class TransaksiController extends RestfulController
     private const BIAYA_ADMIN     = 2000;
     private const EXPIRED_MENIT   = 15;
     private const STATUS_DIBLOKIR = ['Bahaya', 'Tutup'];
-    private const KOLOM_JOIN      = 'transaksi.*, curug.nama_curug, curug.lokasi, curug.foto_utama, curug.status_keamanan, curug.pesan_peringatan';
+    private const KOLOM_JOIN      = 'transaksi.*, curug.nama_curug, curug.lokasi, curug.foto_utama, curug.jam_buka, curug.jam_tutup, curug.status_keamanan, curug.cuaca, curug.pesan_peringatan';
 
     public function pesan()
     {
@@ -18,57 +18,28 @@ class TransaksiController extends RestfulController
             return $this->responseHasil(401, false, 'Unauthorized: Token tidak valid');
         }
 
-        $curugIdStr       = trim((string) $this->request->getVar('curug_id'));
-        $tanggalKunjungan = trim((string) $this->request->getVar('tanggal_kunjungan'));
-        $jumlahTiketStr   = trim((string) $this->request->getVar('jumlah_tiket'));
-        $metodePembayaran = trim((string) $this->request->getVar('metode_pembayaran'));
-
-        if ($curugIdStr === '' || $tanggalKunjungan === '' || $jumlahTiketStr === '' || $metodePembayaran === '') {
-            return $this->responseHasil(
-                422,
-                false,
-                'Curug, tanggal kunjungan, jumlah tiket, dan metode pembayaran wajib diisi'
-            );
+        $validasi = $this->validasiInputPesan();
+        if ($validasi['error'] !== null) {
+            return $this->responseHasil(422, false, $validasi['error']);
         }
 
-        if (!preg_match('/^\d+$/', $curugIdStr) || (int) $curugIdStr < 1) {
-            return $this->responseHasil(422, false, 'ID curug tidak valid');
-        }
-
-        $dt = \DateTime::createFromFormat('Y-m-d', $tanggalKunjungan);
-        if (!$dt || $dt->format('Y-m-d') !== $tanggalKunjungan) {
-            return $this->responseHasil(422, false, 'Format tanggal kunjungan harus YYYY-MM-DD');
-        }
-
-        if ($tanggalKunjungan < date('Y-m-d')) {
-            return $this->responseHasil(422, false, 'Tanggal kunjungan tidak boleh sudah lewat');
-        }
-
-        if (!preg_match('/^\d+$/', $jumlahTiketStr) || (int) $jumlahTiketStr < 1) {
-            return $this->responseHasil(422, false, 'Jumlah tiket minimal 1');
-        }
-
-        if (strlen($metodePembayaran) > 50 || !preg_match('/^[a-zA-Z0-9\s_-]+$/', $metodePembayaran)) {
-            return $this->responseHasil(422, false, 'Format metode pembayaran tidak valid');
-        }
-
-        $curugId     = (int) $curugIdStr;
-        $jumlahTiket = (int) $jumlahTiketStr;
-        $now         = date('Y-m-d H:i:s');
-        $expiredAt   = date('Y-m-d H:i:s', time() + (self::EXPIRED_MENIT * 60));
+        $curugId          = $validasi['data']['curug_id'];
+        $tanggalKunjungan = $validasi['data']['tanggal_kunjungan'];
+        $jumlahTiket      = $validasi['data']['jumlah_tiket'];
+        $metodePembayaran = $validasi['data']['metode_pembayaran'];
+        $now              = date('Y-m-d H:i:s');
+        $expiredAt        = date('Y-m-d H:i:s', time() + (self::EXPIRED_MENIT * 60));
 
         $db = \Config\Database::connect();
         $db->transBegin();
 
         try {
-            // Kunci baris curug agar kuota tidak bentrok saat dua user memesan bersamaan
-            $curug = $db->query(
-                'SELECT id, nama_curug, lokasi, harga_tiket, kuota_harian, status_keamanan, pesan_peringatan, foto_utama
-                 FROM curug
-                 WHERE id = ? AND status_mitra = ?
-                 FOR UPDATE',
-                [$curugId, 'disetujui']
-            )->getRowArray();
+            $curug = $db->table('curug')
+                ->select('id, nama_curug, lokasi, harga_tiket, kuota_harian, jam_buka, jam_tutup, status_keamanan, cuaca, pesan_peringatan, foto_utama')
+                ->where('id', $curugId)
+                ->where('status_mitra', 'disetujui')
+                ->get()
+                ->getRowArray();
 
             if (!$curug) {
                 $db->transRollback();
@@ -148,8 +119,12 @@ class TransaksiController extends RestfulController
                 'nama_curug'       => $curug['nama_curug'],
                 'lokasi'           => $curug['lokasi'],
                 'foto_utama'       => $curug['foto_utama'],
+                'jam_buka'         => $curug['jam_buka'] ?? null,
+                'jam_tutup'        => $curug['jam_tutup'] ?? null,
                 'status_keamanan'  => $curug['status_keamanan'],
+                'cuaca'            => $curug['cuaca'] ?? null,
                 'pesan_peringatan' => $curug['pesan_peringatan'],
+                'alasan_refund'    => null,
                 'created_at'       => $now,
             ]));
 
@@ -177,7 +152,7 @@ class TransaksiController extends RestfulController
             return $this->responseHasil(422, false, 'ID transaksi tidak valid');
         }
 
-        $metodeBaru = trim((string) ($this->request->getVar('metode_pembayaran') ?? ''));
+        $metodeBaru = trim((string) $this->input('metode_pembayaran', ''));
         if ($metodeBaru !== '' && (strlen($metodeBaru) > 50 || !preg_match('/^[a-zA-Z0-9\s_-]+$/', $metodeBaru))) {
             return $this->responseHasil(422, false, 'Format metode pembayaran tidak valid');
         }
@@ -187,10 +162,11 @@ class TransaksiController extends RestfulController
         $db->transBegin();
 
         try {
-            $trx = $db->query(
-                'SELECT * FROM transaksi WHERE id = ? AND pengguna_id = ? FOR UPDATE',
-                [(int) $id, (int) $penggunaId]
-            )->getRowArray();
+            $trx = $db->table('transaksi')
+                ->where('id', (int) $id)
+                ->where('pengguna_id', (int) $penggunaId)
+                ->get()
+                ->getRowArray();
 
             if (!$trx) {
                 $db->transRollback();
@@ -212,7 +188,10 @@ class TransaksiController extends RestfulController
                 return $this->responseHasil(400, false, 'Transaksi sudah kedaluwarsa atau dibatalkan');
             }
 
-            if (strtotime($trx['expired_at']) < strtotime($now)) {
+            $lewatBatasBayar = strtotime($trx['expired_at']) < strtotime($now);
+            $lewatHariKunjungan = $trx['tanggal_kunjungan'] < date('Y-m-d');
+
+            if ($lewatBatasBayar || $lewatHariKunjungan) {
                 $db->table('transaksi')
                     ->where('id', (int) $trx['id'])
                     ->update([
@@ -222,21 +201,19 @@ class TransaksiController extends RestfulController
                     ]);
                 $db->transCommit();
 
-                return $this->responseHasil(
-                    400,
-                    false,
-                    'Batas waktu pembayaran 15 menit sudah habis, silakan buat pesanan baru'
-                );
+                $pesanExpire = $lewatBatasBayar
+                    ? 'Batas waktu pembayaran 15 menit sudah habis, silakan buat pesanan baru'
+                    : 'Tanggal kunjungan sudah melewati hari ini, silakan buat pesanan baru';
+
+                return $this->responseHasil(400, false, $pesanExpire);
             }
 
             // Validasi ulang status curug jika cuaca berubah memburuk selama masa tunggu bayar
-            $curug = $db->query(
-                'SELECT id, nama_curug, lokasi, foto_utama, status_keamanan, pesan_peringatan, status_mitra
-                 FROM curug
-                 WHERE id = ?
-                 FOR UPDATE',
-                [(int) $trx['curug_id']]
-            )->getRowArray();
+            $curug = $db->table('curug')
+                ->select('id, nama_curug, lokasi, foto_utama, jam_buka, jam_tutup, status_keamanan, cuaca, pesan_peringatan, status_mitra')
+                ->where('id', (int) $trx['curug_id'])
+                ->get()
+                ->getRowArray();
 
             if (!$curug || $curug['status_mitra'] !== 'disetujui') {
                 $db->transRollback();
@@ -280,7 +257,10 @@ class TransaksiController extends RestfulController
                 'nama_curug'       => $curug['nama_curug'],
                 'lokasi'           => $curug['lokasi'],
                 'foto_utama'       => $curug['foto_utama'],
+                'jam_buka'         => $curug['jam_buka'] ?? null,
+                'jam_tutup'        => $curug['jam_tutup'] ?? null,
                 'status_keamanan'  => $curug['status_keamanan'],
+                'cuaca'            => $curug['cuaca'] ?? null,
                 'pesan_peringatan' => $curug['pesan_peringatan'],
             ]));
 
@@ -306,10 +286,12 @@ class TransaksiController extends RestfulController
         $db->transBegin();
 
         try {
-            $trx = $db->query(
-                'SELECT id, status_pembayaran FROM transaksi WHERE id = ? AND pengguna_id = ? FOR UPDATE',
-                [(int) $id, (int) $penggunaId]
-            )->getRowArray();
+            $trx = $db->table('transaksi')
+                ->select('id, status_pembayaran')
+                ->where('id', (int) $id)
+                ->where('pengguna_id', (int) $penggunaId)
+                ->get()
+                ->getRowArray();
 
             if (!$trx) {
                 $db->transRollback();
@@ -453,6 +435,52 @@ class TransaksiController extends RestfulController
         return $kode;
     }
 
+    private function validasiInputPesan(): array
+    {
+        $curugIdStr       = trim((string) $this->input('curug_id', ''));
+        $tanggalKunjungan = trim((string) $this->input('tanggal_kunjungan', ''));
+        $jumlahTiketStr   = trim((string) $this->input('jumlah_tiket', ''));
+        $metodePembayaran = trim((string) $this->input('metode_pembayaran', ''));
+
+        if ($curugIdStr === '' || $tanggalKunjungan === '' || $jumlahTiketStr === '' || $metodePembayaran === '') {
+            return [
+                'error' => 'Curug, tanggal kunjungan, jumlah tiket, dan metode pembayaran wajib diisi',
+                'data'  => [],
+            ];
+        }
+
+        if (!preg_match('/^\d+$/', $curugIdStr) || (int) $curugIdStr < 1) {
+            return ['error' => 'ID curug tidak valid', 'data' => []];
+        }
+
+        $dt = \DateTime::createFromFormat('Y-m-d', $tanggalKunjungan);
+        if (!$dt || $dt->format('Y-m-d') !== $tanggalKunjungan) {
+            return ['error' => 'Format tanggal kunjungan harus YYYY-MM-DD', 'data' => []];
+        }
+
+        if ($tanggalKunjungan < date('Y-m-d')) {
+            return ['error' => 'Tanggal kunjungan tidak boleh sudah lewat', 'data' => []];
+        }
+
+        if (!preg_match('/^\d+$/', $jumlahTiketStr) || (int) $jumlahTiketStr < 1) {
+            return ['error' => 'Jumlah tiket minimal 1', 'data' => []];
+        }
+
+        if (strlen($metodePembayaran) > 50 || !preg_match('/^[a-zA-Z0-9\s_-]+$/', $metodePembayaran)) {
+            return ['error' => 'Format metode pembayaran tidak valid', 'data' => []];
+        }
+
+        return [
+            'error' => null,
+            'data'  => [
+                'curug_id'          => (int) $curugIdStr,
+                'tanggal_kunjungan' => $tanggalKunjungan,
+                'jumlah_tiket'      => (int) $jumlahTiketStr,
+                'metode_pembayaran' => $metodePembayaran,
+            ],
+        ];
+    }
+
     private function formatTransaksi(array $row): array
     {
         $hargaSatuan      = (int) $row['harga_tiket_satuan'];
@@ -470,7 +498,10 @@ class TransaksiController extends RestfulController
             'nama_curug'         => $row['nama_curug'] ?? null,
             'lokasi'             => $row['lokasi'] ?? null,
             'foto_utama'         => $row['foto_utama'] ?? null,
+            'jam_buka'           => $row['jam_buka'] ?? null,
+            'jam_tutup'          => $row['jam_tutup'] ?? null,
             'status_keamanan'    => $row['status_keamanan'] ?? null,
+            'cuaca'              => $row['cuaca'] ?? null,
             'pesan_peringatan'   => $row['pesan_peringatan'] ?? null,
             'tanggal_kunjungan'  => $row['tanggal_kunjungan'],
             'jumlah_tiket'       => $jumlahTiket,
@@ -482,6 +513,7 @@ class TransaksiController extends RestfulController
             'status_pembayaran'  => $statusPembayaran,
             'status_escrow'      => $row['status_escrow'],
             'status_tiket'       => $row['status_tiket'],
+            'alasan_refund'      => $row['alasan_refund'] ?? null,
             'expired_at'         => $row['expired_at'],
             'paid_at'            => $row['paid_at'],
             'created_at'         => $row['created_at'] ?? null,
