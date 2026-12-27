@@ -7,7 +7,7 @@ use Config\Services;
 class GeminiClient
 {
     private const TIMEOUT_DETIK = 8;
-    private const DEFAULT_MODEL = 'gemini-2.0-flash';
+    private const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 
     /**
      * Memanggil Gemini API dengan batas waktu pendek dan mengembalikan null bila gagal/limit.

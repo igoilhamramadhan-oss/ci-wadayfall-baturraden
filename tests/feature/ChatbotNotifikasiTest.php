@@ -210,7 +210,7 @@ final class ChatbotNotifikasiTest extends CIUnitTestCase
 
         // 1. Sukses 200 dari Gemini API
         $this->setEnv('GEMINI_API_KEY', 'kunci-uji-rahasia');
-        $this->setEnv('GEMINI_MODEL', 'gemini-2.0-flash');
+        $this->setEnv('GEMINI_MODEL', 'gemini-3.5-flash-lite');
 
         $captured = ['url' => '', 'payload' => []];
         $mock200  = $this->buatMockCurlClient(200, [
@@ -232,7 +232,7 @@ final class ChatbotNotifikasiTest extends CIUnitTestCase
         $jsonAi = json_decode($resAi->getJSON(), true);
         $this->assertSame('ai', $jsonAi['data']['balasan_bot']['sumber_jawaban']);
         $this->assertStringContainsString('jas hujan', $jsonAi['data']['balasan_bot']['pesan']);
-        $this->assertStringContainsString('gemini-2.0-flash:generateContent', $captured['url']);
+        $this->assertStringContainsString('gemini-3.5-flash-lite:generateContent', $captured['url']);
         $this->assertStringContainsString('Curug Aman Uji', $captured['payload']['systemInstruction']['parts'][0]['text']);
         // 4 riwayat terakhir + 1 pertanyaan baru = 5 contents
         $this->assertCount(5, $captured['payload']['contents']);
