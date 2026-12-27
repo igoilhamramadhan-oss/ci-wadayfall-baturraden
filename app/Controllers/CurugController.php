@@ -16,8 +16,10 @@ class CurugController extends RestfulController
         'Bahaya'  => 3,
         'Tutup'   => 4,
     ];
-    private const MAX_DOKUMEN_BYTES = 5242880; // 5 MB
-    private const MAX_FOTO_BYTES    = 3145728; // 3 MB
+    private const MAX_DOKUMEN_BYTES    = 5242880; // 5 MB
+    private const MAX_FOTO_BYTES       = 3145728; // 3 MB
+    private const MAX_GALERI_MITRA     = 3;
+    private const DEFAULT_KUOTA_HARIAN = 100;
 
     public function list()
     {
@@ -127,137 +129,144 @@ class CurugController extends RestfulController
             return $this->responseHasil(401, false, 'Unauthorized: Token tidak valid');
         }
 
-        $modelCurug = new MCurug();
-        $pending    = $modelCurug->where('pengguna_id', $penggunaId)
-                                 ->where('status_mitra', 'pending')
-                                 ->first();
+        $modelCurug      = new MCurug();
+        $curugMilikUser  = $modelCurug->where('pengguna_id', $penggunaId)
+                                      ->orderBy('id', 'DESC')
+                                      ->findAll();
+        $pengajuanDitolak = null;
 
-        if ($pending) {
-            return $this->responseHasil(
-                400,
-                false,
-                'Kamu masih memiliki pengajuan mitra yang sedang menunggu verifikasi admin'
-            );
-        }
+        foreach ($curugMilikUser as $itemCurug) {
+            if ($itemCurug['status_mitra'] === 'pending') {
+                return $this->responseHasil(
+                    400,
+                    false,
+                    'Kamu masih memiliki pengajuan mitra yang sedang menunggu verifikasi admin'
+                );
+            }
 
-        $namaCurug   = trim((string) $this->request->getVar('nama_curug'));
-        $lokasi      = trim((string) $this->request->getVar('lokasi'));
-        $deskripsi   = trim((string) $this->request->getVar('deskripsi'));
-        $hargaTiket  = trim((string) $this->request->getVar('harga_tiket'));
-        $kuotaHarian = trim((string) $this->request->getVar('kuota_harian'));
+            if ($itemCurug['status_mitra'] === 'disetujui') {
+                return $this->responseHasil(
+                    400,
+                    false,
+                    'Akun kamu sudah mengelola 1 curug terdaftar (maksimal 1 curug per pengelola)'
+                );
+            }
 
-        if ($namaCurug === '' || $lokasi === '' || $hargaTiket === '' || $kuotaHarian === '') {
-            return $this->responseHasil(
-                422,
-                false,
-                'Nama curug, lokasi, harga tiket, dan kuota harian wajib diisi'
-            );
-        }
-
-        if (!preg_match('/^\d+$/', $hargaTiket)) {
-            return $this->responseHasil(422, false, 'Harga tiket harus berupa angka bulat non-negatif');
-        }
-
-        if (!preg_match('/^\d+$/', $kuotaHarian) || (int) $kuotaHarian < 1) {
-            return $this->responseHasil(422, false, 'Kuota harian minimal 1');
-        }
-
-        // Validasi kedua file lebih dulu sebelum memindahkan file apa pun ke disk
-        $dokumenFile = $this->request->getFile('dokumen_izin');
-        if (!$dokumenFile || $dokumenFile->getError() === UPLOAD_ERR_NO_FILE) {
-            return $this->responseHasil(422, false, 'Dokumen izin wajib diunggah');
-        }
-
-        $errorDokumen = $this->validasiFile(
-            $dokumenFile,
-            ['jpg', 'jpeg', 'png', 'pdf'],
-            ['image/jpeg', 'image/png', 'application/pdf'],
-            self::MAX_DOKUMEN_BYTES,
-            'dokumen izin'
-        );
-        if ($errorDokumen !== null) {
-            return $this->responseHasil(422, false, $errorDokumen);
-        }
-
-        $fotoFile = $this->request->getFile('foto_utama');
-        $adaFoto  = $fotoFile !== null && $fotoFile->getError() !== UPLOAD_ERR_NO_FILE;
-        if ($adaFoto) {
-            $errorFoto = $this->validasiFile(
-                $fotoFile,
-                ['jpg', 'jpeg', 'png'],
-                ['image/jpeg', 'image/png'],
-                self::MAX_FOTO_BYTES,
-                'foto utama'
-            );
-            if ($errorFoto !== null) {
-                return $this->responseHasil(422, false, $errorFoto);
+            if ($itemCurug['status_mitra'] === 'ditolak' && $pengajuanDitolak === null) {
+                $pengajuanDitolak = $itemCurug;
             }
         }
 
-        $fileDipindahkan = [];
-        $pathDokumen     = null;
-        $pathFoto        = null;
+        $validasiInput = $this->validasiInputDaftarMitra();
+        if ($validasiInput['error'] !== null) {
+            return $this->responseHasil(422, false, $validasiInput['error']);
+        }
+        $input = $validasiInput['data'];
+
+        // Validasi seluruh berkas di awal sebelum memindahkan file apa pun ke disk
+        $fileKtp         = $this->request->getFile('foto_ktp');
+        $fileDokumen     = $this->request->getFile('dokumen_izin');
+        $daftarFotoCurug = $this->ambilFotoCurug();
+
+        $errorBerkas = $this->validasiSemuaBerkasMitra($fileKtp, $fileDokumen, $daftarFotoCurug);
+        if ($errorBerkas !== null) {
+            return $this->responseHasil(422, false, $errorBerkas);
+        }
+
+        $modelGaleri           = new MCurugGaleri();
+        $fileLamaUntukDihapus  = [];
+        if ($pengajuanDitolak !== null) {
+            $fileLamaUntukDihapus = $this->kumpulkanFileLamaMitra($pengajuanDitolak, $modelGaleri);
+        }
+
+        $fileBaruDipindah = [];
+        $transaksiDimulai = false;
+        $db               = \Config\Database::connect();
 
         try {
-            $dirDokumen = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'dokumen_izin';
-            if (!is_dir($dirDokumen)) {
-                mkdir($dirDokumen, 0755, true);
-            }
+            $berkasTersimpan = $this->pindahkanBerkasMitra(
+                $fileKtp,
+                $fileDokumen,
+                $daftarFotoCurug,
+                $fileBaruDipindah
+            );
 
-            $namaFileDokumen = $dokumenFile->getRandomName();
-            if (!$dokumenFile->move($dirDokumen, $namaFileDokumen)) {
-                throw new \RuntimeException('Gagal menyimpan dokumen izin');
-            }
-            $fileDipindahkan[] = $dirDokumen . DIRECTORY_SEPARATOR . $namaFileDokumen;
-            $pathDokumen       = 'dokumen_izin/' . $namaFileDokumen;
+            $payloadCurug = [
+                'pengguna_id'       => $penggunaId,
+                'nik'               => $input['nik'],
+                'no_hp_pengelola'   => $input['no_hp_pengelola'],
+                'nama_bank'         => $input['nama_bank'],
+                'no_rekening'       => $input['no_rekening'],
+                'nama_curug'        => $input['nama_curug'],
+                'lokasi'            => $input['lokasi'],
+                'deskripsi'         => $input['deskripsi'],
+                'harga_tiket'       => $input['harga_tiket'],
+                'kuota_harian'      => $input['kuota_harian'],
+                'jam_buka'          => $input['jam_buka'],
+                'jam_tutup'         => $input['jam_tutup'],
+                'status_keamanan'   => 'Tutup',
+                'pesan_peringatan'  => null,
+                'foto_utama'        => $berkasTersimpan['foto_utama'],
+                'foto_ktp'          => $berkasTersimpan['foto_ktp'],
+                'dokumen_izin'      => $berkasTersimpan['dokumen_izin'],
+                'status_mitra'      => 'pending',
+                'catatan_penolakan' => null,
+                'saldo_mitra'       => 0,
+            ];
 
-            if ($adaFoto) {
-                $dirFoto = FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'curug';
-                if (!is_dir($dirFoto)) {
-                    mkdir($dirFoto, 0755, true);
+            $db->transBegin();
+            $transaksiDimulai = true;
+
+            $isPengajuanUlang = $pengajuanDitolak !== null;
+            if ($isPengajuanUlang) {
+                $curugId = (int) $pengajuanDitolak['id'];
+                if (!$modelCurug->update($curugId, $payloadCurug)) {
+                    throw new \RuntimeException('Gagal memperbarui data pengajuan mitra');
                 }
-
-                $namaFileFoto = $fotoFile->getRandomName();
-                if (!$fotoFile->move($dirFoto, $namaFileFoto)) {
-                    throw new \RuntimeException('Gagal menyimpan foto utama');
+                $modelGaleri->where('curug_id', $curugId)->delete();
+            } else {
+                $insertedId = $modelCurug->insert($payloadCurug);
+                if (!$insertedId) {
+                    throw new \RuntimeException('Gagal menyimpan data pengajuan mitra');
                 }
-                $fileDipindahkan[] = $dirFoto . DIRECTORY_SEPARATOR . $namaFileFoto;
-                $pathFoto          = 'uploads/curug/' . $namaFileFoto;
+                $curugId = (int) $insertedId;
             }
 
-            $insertedId = $modelCurug->insert([
-                'pengguna_id'      => $penggunaId,
-                'nama_curug'       => $namaCurug,
-                'lokasi'           => $lokasi,
-                'deskripsi'        => $deskripsi !== '' ? $deskripsi : null,
-                'harga_tiket'      => (int) $hargaTiket,
-                'kuota_harian'     => (int) $kuotaHarian,
-                'status_keamanan'  => 'Tutup',
-                'pesan_peringatan' => null,
-                'foto_utama'       => $pathFoto,
-                'dokumen_izin'     => $pathDokumen,
-                'status_mitra'     => 'pending',
-                'saldo_mitra'      => 0,
-            ]);
+            $rowsGaleri = array_map(static function (string $fotoUrl) use ($curugId): array {
+                return [
+                    'curug_id' => $curugId,
+                    'foto_url' => $fotoUrl,
+                ];
+            }, $berkasTersimpan['galeri']);
 
-            if (!$insertedId) {
-                throw new \RuntimeException('Gagal menyimpan data pengajuan mitra');
+            if (!$modelGaleri->insertBatch($rowsGaleri) || $db->transStatus() === false) {
+                throw new \RuntimeException('Gagal menyimpan galeri pengajuan mitra');
             }
+
+            $db->transCommit();
         } catch (\Throwable $e) {
-            foreach ($fileDipindahkan as $filePath) {
-                if (is_file($filePath)) {
-                    @unlink($filePath);
-                }
+            if ($transaksiDimulai) {
+                $db->transRollback();
             }
+            // Safe Swap: hapus berkas baru saja jika gagal sebelum commit agar berkas lama tetap utuh
+            $this->hapusDaftarFile($fileBaruDipindah);
+
             return $this->responseHasil(500, false, 'Pengajuan mitra gagal diproses, silakan coba lagi');
         }
 
+        // Hapus berkas lama hanya setelah commit database berhasil (Safe Swap)
+        $this->hapusDaftarFile($fileLamaUntukDihapus);
+
         return $this->responseHasil(200, true, [
-            'id'           => (int) $insertedId,
-            'nama_curug'   => $namaCurug,
-            'status_mitra' => 'pending',
-            'foto_utama'   => $pathFoto,
-            'message'      => 'Pengajuan mitra berhasil dikirim dan menunggu verifikasi admin',
+            'id'                 => $curugId,
+            'nama_curug'         => $input['nama_curug'],
+            'status_mitra'       => 'pending',
+            'foto_utama'         => $berkasTersimpan['foto_utama'],
+            'jumlah_foto_galeri' => count($berkasTersimpan['galeri']),
+            'is_pengajuan_ulang' => $isPengajuanUlang,
+            'message'            => $isPengajuanUlang
+                ? 'Perbaikan pengajuan mitra berhasil dikirim dan menunggu verifikasi ulang admin'
+                : 'Pengajuan mitra berhasil dikirim dan menunggu verifikasi admin',
         ]);
     }
 
@@ -269,19 +278,331 @@ class CurugController extends RestfulController
         }
 
         $modelCurug = new MCurug();
-        $rows       = $modelCurug->select('id, nama_curug, lokasi, harga_tiket, kuota_harian, jam_buka, jam_tutup, status_keamanan, cuaca, pesan_peringatan, foto_utama, dokumen_izin, status_mitra, created_at')
+        $rows       = $modelCurug->select('id, nama_curug, lokasi, deskripsi, harga_tiket, kuota_harian, jam_buka, jam_tutup, status_keamanan, cuaca, pesan_peringatan, foto_utama, dokumen_izin, foto_ktp, nik, no_hp_pengelola, nama_bank, no_rekening, status_mitra, catatan_penolakan, created_at')
                                  ->where('pengguna_id', $penggunaId)
                                  ->orderBy('id', 'DESC')
                                  ->findAll();
 
-        $hasil = array_map(function (array $row): array {
-            $item                = $this->formatCurug($row);
-            $item['status_mitra'] = $row['status_mitra'];
-            $item['ada_dokumen']  = !empty($row['dokumen_izin']);
+        // Ambil seluruh foto galeri sekaligus dalam 1 query untuk mencegah N+1 query
+        $galeriByCurug = [];
+        if (!empty($rows)) {
+            $curugIds    = array_map(static fn (array $r): int => (int) $r['id'], $rows);
+            $modelGaleri = new MCurugGaleri();
+            $galeriRows  = $modelGaleri->select('id, curug_id, foto_url')
+                                       ->whereIn('curug_id', $curugIds)
+                                       ->orderBy('id', 'ASC')
+                                       ->findAll();
+
+            foreach ($galeriRows as $galeri) {
+                $cid = (int) $galeri['curug_id'];
+                $galeriByCurug[$cid][] = [
+                    'id'       => (int) $galeri['id'],
+                    'foto_url' => $galeri['foto_url'],
+                ];
+            }
+        }
+
+        $hasil = array_map(function (array $row) use ($galeriByCurug): array {
+            $item                      = $this->formatCurug($row);
+            $item['nik']               = $row['nik'] ?? null;
+            $item['no_hp_pengelola']   = $row['no_hp_pengelola'] ?? null;
+            $item['nama_bank']         = $row['nama_bank'] ?? null;
+            $item['no_rekening']       = $row['no_rekening'] ?? null;
+            $item['status_mitra']      = $row['status_mitra'];
+            $item['catatan_penolakan'] = $row['catatan_penolakan'] ?? null;
+            // Path internal KTP & dokumen izin tetap privat (tidak dikirim ke JSON)
+            $item['ada_ktp']           = !empty($row['foto_ktp']);
+            $item['ada_dokumen']       = !empty($row['dokumen_izin']);
+            $item['galeri']            = $galeriByCurug[(int) $row['id']] ?? [];
+
             return $item;
         }, $rows);
 
         return $this->responseHasil(200, true, $hasil);
+    }
+
+    /**
+     * @return array{error: ?string, data: array<string, mixed>}
+     */
+    private function validasiInputDaftarMitra(): array
+    {
+        $nik          = trim((string) $this->request->getVar('nik'));
+        $rawNoHp      = trim((string) $this->request->getVar('no_hp_pengelola'));
+        $namaBank     = trim((string) $this->request->getVar('nama_bank'));
+        $noRekening   = trim((string) $this->request->getVar('no_rekening'));
+        $namaCurug    = trim((string) $this->request->getVar('nama_curug'));
+        $lokasi       = trim((string) $this->request->getVar('lokasi'));
+        $deskripsi    = trim((string) $this->request->getVar('deskripsi'));
+        $hargaTiket   = trim((string) $this->request->getVar('harga_tiket'));
+        $kuotaHarian  = trim((string) $this->request->getVar('kuota_harian'));
+        $jamBuka      = trim((string) $this->request->getVar('jam_buka'));
+        $jamTutup     = trim((string) $this->request->getVar('jam_tutup'));
+
+        if (
+            $nik === '' || $rawNoHp === '' || $namaBank === '' || $noRekening === ''
+            || $namaCurug === '' || $lokasi === '' || $hargaTiket === ''
+            || $jamBuka === '' || $jamTutup === ''
+        ) {
+            return [
+                'error' => 'NIK, nomor HP, data rekening, nama curug, lokasi, harga tiket, serta jam buka-tutup wajib diisi',
+                'data'  => [],
+            ];
+        }
+
+        if (!preg_match('/^\d{16}$/', $nik)) {
+            return ['error' => 'NIK harus terdiri dari tepat 16 digit angka', 'data' => []];
+        }
+
+        $noHpBersih = preg_replace('/[\s-]+/', '', $rawNoHp);
+        if (str_starts_with($noHpBersih, '+62')) {
+            $noHpBersih = '0' . substr($noHpBersih, 3);
+        }
+        if (!preg_match('/^\d{10,15}$/', $noHpBersih)) {
+            return ['error' => 'Nomor HP pengelola harus terdiri dari 10 sampai 15 digit angka', 'data' => []];
+        }
+
+        if (mb_strlen($namaBank) > 50) {
+            return ['error' => 'Nama bank maksimal 50 karakter', 'data' => []];
+        }
+
+        if (!preg_match('/^\d{6,50}$/', $noRekening)) {
+            return ['error' => 'Nomor rekening harus berupa 6 sampai 50 digit angka', 'data' => []];
+        }
+
+        if (mb_strlen($namaCurug) > 100) {
+            return ['error' => 'Nama curug maksimal 100 karakter', 'data' => []];
+        }
+
+        if (!preg_match('/^\d+$/', $hargaTiket)) {
+            return ['error' => 'Harga tiket harus berupa angka bulat non-negatif', 'data' => []];
+        }
+
+        if ($kuotaHarian === '') {
+            $kuotaNilai = self::DEFAULT_KUOTA_HARIAN;
+        } elseif (!preg_match('/^\d+$/', $kuotaHarian) || (int) $kuotaHarian < 1) {
+            return ['error' => 'Kuota harian minimal 1', 'data' => []];
+        } else {
+            $kuotaNilai = (int) $kuotaHarian;
+        }
+
+        $dtBuka  = \DateTime::createFromFormat('H:i', $jamBuka);
+        $dtTutup = \DateTime::createFromFormat('H:i', $jamTutup);
+        if (!$dtBuka || $dtBuka->format('H:i') !== $jamBuka || !$dtTutup || $dtTutup->format('H:i') !== $jamTutup) {
+            return ['error' => 'Format jam buka dan jam tutup harus HH:MM', 'data' => []];
+        }
+
+        if ($jamBuka >= $jamTutup) {
+            return ['error' => 'Jam tutup harus lebih akhir dari jam buka', 'data' => []];
+        }
+
+        return [
+            'error' => null,
+            'data'  => [
+                'nik'             => $nik,
+                'no_hp_pengelola' => $noHpBersih,
+                'nama_bank'       => $namaBank,
+                'no_rekening'     => $noRekening,
+                'nama_curug'      => $namaCurug,
+                'lokasi'          => $lokasi,
+                'deskripsi'       => $deskripsi !== '' ? $deskripsi : null,
+                'harga_tiket'     => (int) $hargaTiket,
+                'kuota_harian'    => $kuotaNilai,
+                'jam_buka'        => $jamBuka,
+                'jam_tutup'       => $jamTutup,
+            ],
+        ];
+    }
+
+    /**
+     * Ambil daftar foto curug (array foto_curug[]/foto_curug atau fallback foto_utama).
+     *
+     * @return list<\CodeIgniter\HTTP\Files\UploadedFile>
+     */
+    private function ambilFotoCurug(): array
+    {
+        $hasil = [];
+        $multi = $this->request->getFileMultiple('foto_curug');
+
+        if (is_array($multi) && !empty($multi)) {
+            foreach ($multi as $file) {
+                if ($file !== null && $file->getError() !== UPLOAD_ERR_NO_FILE) {
+                    $hasil[] = $file;
+                }
+            }
+        }
+
+        if (empty($hasil)) {
+            $singleCurug = $this->request->getFile('foto_curug');
+            if ($singleCurug !== null && $singleCurug->getError() !== UPLOAD_ERR_NO_FILE) {
+                $hasil[] = $singleCurug;
+            }
+        }
+
+        // Fallback toleran untuk klien lama yang masih memakai field foto_utama
+        if (empty($hasil)) {
+            $fallbackUtama = $this->request->getFile('foto_utama');
+            if ($fallbackUtama !== null && $fallbackUtama->getError() !== UPLOAD_ERR_NO_FILE) {
+                $hasil[] = $fallbackUtama;
+            }
+        }
+
+        return $hasil;
+    }
+
+    /**
+     * @param list<\CodeIgniter\HTTP\Files\UploadedFile> $daftarFotoCurug
+     */
+    private function validasiSemuaBerkasMitra($fileKtp, $fileDokumen, array $daftarFotoCurug): ?string
+    {
+        if (!$fileKtp || $fileKtp->getError() === UPLOAD_ERR_NO_FILE) {
+            return 'Foto KTP wajib diunggah';
+        }
+
+        $errorKtp = $this->validasiFile(
+            $fileKtp,
+            ['jpg', 'jpeg', 'png'],
+            ['image/jpeg', 'image/png'],
+            self::MAX_FOTO_BYTES,
+            'foto KTP'
+        );
+        if ($errorKtp !== null) {
+            return $errorKtp;
+        }
+
+        if (!$fileDokumen || $fileDokumen->getError() === UPLOAD_ERR_NO_FILE) {
+            return 'Dokumen bukti hak kelola wajib diunggah';
+        }
+
+        $errorDokumen = $this->validasiFile(
+            $fileDokumen,
+            ['jpg', 'jpeg', 'png', 'pdf'],
+            ['image/jpeg', 'image/png', 'application/pdf'],
+            self::MAX_DOKUMEN_BYTES,
+            'dokumen bukti hak kelola'
+        );
+        if ($errorDokumen !== null) {
+            return $errorDokumen;
+        }
+
+        if (empty($daftarFotoCurug)) {
+            return 'Minimal 1 foto curug wajib diunggah';
+        }
+
+        if (count($daftarFotoCurug) > self::MAX_GALERI_MITRA) {
+            return 'Maksimal ' . self::MAX_GALERI_MITRA . ' foto curug yang dapat diunggah';
+        }
+
+        foreach ($daftarFotoCurug as $index => $foto) {
+            $errorFoto = $this->validasiFile(
+                $foto,
+                ['jpg', 'jpeg', 'png'],
+                ['image/jpeg', 'image/png'],
+                self::MAX_FOTO_BYTES,
+                'foto curug ke-' . ($index + 1)
+            );
+            if ($errorFoto !== null) {
+                return $errorFoto;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param list<\CodeIgniter\HTTP\Files\UploadedFile> $daftarFotoCurug
+     * @param list<string>                               $fileBaruDipindah
+     *
+     * @return array{foto_ktp: string, dokumen_izin: string, foto_utama: string, galeri: list<string>}
+     */
+    private function pindahkanBerkasMitra($fileKtp, $fileDokumen, array $daftarFotoCurug, array &$fileBaruDipindah): array
+    {
+        $dirKtp = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'ktp';
+        if (!is_dir($dirKtp)) {
+            mkdir($dirKtp, 0755, true);
+        }
+
+        $namaFileKtp = $fileKtp->getRandomName();
+        if (!$fileKtp->move($dirKtp, $namaFileKtp)) {
+            throw new \RuntimeException('Gagal menyimpan foto KTP');
+        }
+        $fileBaruDipindah[] = $dirKtp . DIRECTORY_SEPARATOR . $namaFileKtp;
+
+        $dirDokumen = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'dokumen_izin';
+        if (!is_dir($dirDokumen)) {
+            mkdir($dirDokumen, 0755, true);
+        }
+
+        $namaFileDokumen = $fileDokumen->getRandomName();
+        if (!$fileDokumen->move($dirDokumen, $namaFileDokumen)) {
+            throw new \RuntimeException('Gagal menyimpan dokumen bukti hak kelola');
+        }
+        $fileBaruDipindah[] = $dirDokumen . DIRECTORY_SEPARATOR . $namaFileDokumen;
+
+        $dirFoto = FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'curug';
+        if (!is_dir($dirFoto)) {
+            mkdir($dirFoto, 0755, true);
+        }
+
+        $galeri = [];
+        foreach ($daftarFotoCurug as $foto) {
+            $namaFileFoto = $foto->getRandomName();
+            if (!$foto->move($dirFoto, $namaFileFoto)) {
+                throw new \RuntimeException('Gagal menyimpan foto curug');
+            }
+            $fileBaruDipindah[] = $dirFoto . DIRECTORY_SEPARATOR . $namaFileFoto;
+            $galeri[]           = 'uploads/curug/' . $namaFileFoto;
+        }
+
+        return [
+            'foto_ktp'     => 'ktp/' . $namaFileKtp,
+            'dokumen_izin' => 'dokumen_izin/' . $namaFileDokumen,
+            'foto_utama'   => $galeri[0],
+            'galeri'       => $galeri,
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $curugLama
+     *
+     * @return list<string>
+     */
+    private function kumpulkanFileLamaMitra(array $curugLama, MCurugGaleri $modelGaleri): array
+    {
+        $paths = [];
+
+        foreach (['foto_ktp', 'dokumen_izin'] as $kolomPrivat) {
+            $rel = (string) ($curugLama[$kolomPrivat] ?? '');
+            if ($rel !== '') {
+                $paths[] = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $rel);
+            }
+        }
+
+        $fotoUtamaLama = (string) ($curugLama['foto_utama'] ?? '');
+        if ($fotoUtamaLama !== '' && str_starts_with($fotoUtamaLama, 'uploads/curug/')) {
+            $paths[] = FCPATH . str_replace('/', DIRECTORY_SEPARATOR, $fotoUtamaLama);
+        }
+
+        $galeriLama = $modelGaleri->where('curug_id', (int) $curugLama['id'])->findAll();
+        foreach ($galeriLama as $g) {
+            $url = (string) ($g['foto_url'] ?? '');
+            if ($url !== '' && str_starts_with($url, 'uploads/curug/')) {
+                $paths[] = FCPATH . str_replace('/', DIRECTORY_SEPARATOR, $url);
+            }
+        }
+
+        return array_values(array_unique($paths));
+    }
+
+    /**
+     * @param list<string> $paths
+     */
+    private function hapusDaftarFile(array $paths): void
+    {
+        foreach ($paths as $filePath) {
+            if (is_file($filePath)) {
+                @unlink($filePath);
+            }
+        }
     }
 
     private function ambilCurugPublik(string $keyword, string $status): array
