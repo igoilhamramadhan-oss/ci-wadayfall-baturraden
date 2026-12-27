@@ -12,7 +12,7 @@ Berdasarkan audit kode eksisting, skema MySQL (`chatbot_faq`, `chatbot_riwayat`,
 1. Tabel dan model (`MChatbotFaq`, `MChatbotRiwayat`, `MNotifikasi`) sudah siap dari Issue #1, serta rute `/chatbot/*` sudah terdaftar di `app/Config/Routes.php`, namun `ChatbotController`, `GeminiClient`, `NotifikasiController`, rute `/notifikasi/*`, pemicu notifikasi transaksi, kontrak `docs/api/openapi.json`, dan Feature Test belum tersedia.
 2. Konsensus `/design-review #9`:
    - **Pencocokan FAQ Skor Terbanyak:** Cocokkan `faq_id` atau `kata_kunci` (dipisah koma) berdasarkan jumlah kata kunci terbanyak + *tie-breaker* `urutan ASC`; naikkan `jumlah_klik + 1`; kembalikan jawaban `statis` (`'faq'`) atau ringkasan live curug `disetujui` (`'db_live'`, bebas kolom sensitif mitra).
-   - **Klien Gemini Ringan (`app/Libraries/GeminiClient.php`):** Gunakan `Services::curlrequest(['timeout' => 8])` (`http_errors => false`, baca `GEMINI_API_KEY` & `GEMINI_MODEL` dari `.env` default `gemini-2.0-flash`) dengan payload multi-turn resmi (`systemInstruction` + `contents` role `user`/`model` untuk maksimal `4` pesan riwayat terakhir). Bila API gagal / `429` / timeout / key kosong, kembalikan `null` agar `ChatbotController` langsung mengirim fallback ramah (`'faq'`) tanpa `sleep()`.
+   - **Klien Gemini Ringan (`app/Libraries/GeminiClient.php`):** Gunakan `Services::curlrequest(['timeout' => 8])` (`http_errors => false`, baca `GEMINI_API_KEY` & `GEMINI_MODEL` dari `.env` default `gemini-3.5-flash-lite`) dengan payload multi-turn resmi (`systemInstruction` + `contents` role `user`/`model` untuk maksimal `4` pesan riwayat terakhir). Bila API gagal / `429` / timeout / key kosong, kembalikan `null` agar `ChatbotController` langsung mengirim fallback ramah (`'faq'`) tanpa `sleep()`.
    - **Notifikasi *In-App* & Pemicu Transaksi:** `NotifikasiController` melayani `GET /notifikasi` (`{ unread_count, items }`), `PUT /notifikasi/baca-semua`, dan `PUT /notifikasi/{id}/baca`; `TransaksiController` menyisipkan notifikasi *best-effort* pada `bayar()`, `batal()`, dan `sinkronkanExpiredPengguna()` (pola `SELECT` baris yang baru expired sebelum `UPDATE`).
 
 ---
@@ -48,7 +48,7 @@ Berdasarkan audit kode eksisting, skema MySQL (`chatbot_faq`, `chatbot_riwayat`,
 2. **Lapisan 2 — Library (`app/Libraries/GeminiClient.php`):**
    - Method publik `tanya(string $pesanBaru, array $riwayatTerakhir, string $ringkasanCurug): ?string`.
    - Baca `GEMINI_API_KEY` (`trim((string) env('GEMINI_API_KEY', ''))`); bila kosong langsung `return null`.
-   - Baca `GEMINI_MODEL` (default `'gemini-2.0-flash'`).
+   - Baca `GEMINI_MODEL` (default `'gemini-3.5-flash-lite'`).
    - Bangun `systemInstruction` ringkas (peran asisten wisata Wadayfall Baturraden, larangan mengarang harga/status di luar data, serta `$ringkasanCurug`), lalu rakit `contents` dari `$riwayatTerakhir` (`pengirim = 'user'` ➔ `'user'`, `'bot'` ➔ `'model'`) diakhiri `$pesanBaru`.
    - Panggil `Services::curlrequest(['timeout' => 8])->post(...)` dalam `try/catch (\Throwable $e)` dengan `'http_errors' => false`. Kembalikan teks jawaban jika HTTP `200` dan kandidat teks tidak kosong; selain itu (termasuk `429`/timeout) kembalikan `null` instan.
 3. **Lapisan 3 — Controllers (`ChatbotController.php`, `NotifikasiController.php`, `TransaksiController.php`):**
